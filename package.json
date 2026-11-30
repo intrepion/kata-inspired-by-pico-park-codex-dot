@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --import tsx --test src/*.test.ts",
     "check": "tsc --noEmit",
-    "preview": "vite preview --host 127.0.0.1 --port 5178 --strictPort"
+    "preview": "vite preview --host 127.0.0.1 --port 5178 --strictPort",
+    "coverage": "node tools/coverage/run.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
