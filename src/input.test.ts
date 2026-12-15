@@ -14,3 +14,15 @@ test("a tap between ticks is observed once; clearing a menu transition removes h
   b.clear();
   assert.equal(b.has("d"), false);
 });
+
+test("repeat keydown does not queue a second press while held", () => {
+  const b = new InputBuffer();
+  b.down("w");
+  b.tick();
+  b.down("w");
+  b.up("w");
+  assert.equal(b.has("w"), false);
+  b.down("w");
+  b.up("w");
+  assert.equal(b.has("w"), true);
+});
