@@ -279,3 +279,20 @@ test("a rider catching a ledge transfers to terrain while the base keeps falling
     assert.equal(overlap(w.players[0], w.players[1]), false);
   }
 });
+
+test("a rider does not teleport when its falling base respawns", () => {
+  const w = createWorld(0, garden({ platforms: [] }));
+  const [rider, base] = w.players;
+  base.x = rider.x = 500;
+  base.y = 549.8;
+  base.vy = 60;
+  rider.y = base.y - rider.h;
+  rider.grounded = true;
+  const previousY = rider.y;
+  step(w, [{}, {}]);
+  assert.equal(w.falls, 1);
+  assert.deepEqual([base.x, base.y], w.level.spawns[1]);
+  assert.equal(rider.x, 500);
+  assert.ok(rider.y > previousY && rider.y < previousY + 2);
+  assert.equal(rider.grounded, false);
+});
